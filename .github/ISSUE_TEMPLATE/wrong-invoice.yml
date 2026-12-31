@@ -1,0 +1,22 @@
+name: An invoice came out wrong
+description: A wrong tax amount, a missing detail or a rule that has changed
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include real customer names or GSTINs. Use 09AAAAA0000A1Z0 in examples.
+  - type: textarea
+    id: entered
+    attributes:
+      label: What did you enter?
+      placeholder: Place of supply Delhi, 10 pieces at ₹125.50, 18% GST
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you get, and what should it be?
+    validations: { required: true }
+  - type: input
+    id: rule
+    attributes:
+      label: Link to the rule or notification, if you have one
