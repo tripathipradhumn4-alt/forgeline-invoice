@@ -1,0 +1,26 @@
+# Push a tag such as v0.1.0 to publish a release with the ready-to-open app attached.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: cp dist/index.html forgeline-invoice.html
+      - run: |
+          gh release view "$TAG" || gh release create "$TAG" --title "$TAG" --generate-notes
+          gh release upload "$TAG" forgeline-invoice.html --clobber
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
