@@ -1,0 +1,47 @@
+{
+  "name": "forgeline-invoice",
+  "version": "0.1.0",
+  "description": "GST tax invoices for small Indian businesses: a tested JavaScript library and an offline web app. No account, no server.",
+  "keywords": [
+    "gst",
+    "gstin",
+    "invoice",
+    "billing",
+    "india",
+    "cgst",
+    "sgst",
+    "igst",
+    "hsn",
+    "tax",
+    "msme"
+  ],
+  "license": "MIT",
+  "author": "Pradhumn Tripathi",
+  "homepage": "https://github.com/tripathipradhumn4-alt/forgeline-invoice#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tripathipradhumn4-alt/forgeline-invoice.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tripathipradhumn4-alt/forgeline-invoice/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/core/index.js"
+  },
+  "files": [
+    "src/core"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
